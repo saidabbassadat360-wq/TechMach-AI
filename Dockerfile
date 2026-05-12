@@ -1,7 +1,7 @@
-FROM python:3.11
+From python:3.11
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install -r requirements.txt gunicorn
 COPY . .
 EXPOSE 7860
 CMD gunicorn --bind 0.0.0.0:7860 app:app
